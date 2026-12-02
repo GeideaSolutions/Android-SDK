@@ -38,8 +38,8 @@ class MeezaQrE2ETest {
     fun setUp() {
         GeideaPaymentSdk.serverEnvironment = ServerEnvironment.Test
         GeideaPaymentSdk.setCredentials(
-            merchantKey = "01b20d43-d004-431a-aef9-a098ed4b4d26",
-            merchantPassword = "944c2844-687e-4dc3-922c-11721adfb357"
+            merchantKey = System.getenv("GEIDEA_TEST_MERCHANT_KEY_B") ?: "",
+            merchantPassword = System.getenv("GEIDEA_TEST_MERCHANT_PASSWORD_B") ?: ""
         )
     }
 

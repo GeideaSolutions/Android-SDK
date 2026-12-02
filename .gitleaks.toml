@@ -1,0 +1,27 @@
+title = "Geidea Solutions gitleaks configuration"
+
+# Use gitleaks default rules plus Geidea-specific additions.
+[extend]
+useDefault = true
+
+# Geidea merchant credential literals (UUID form) assigned to the SDK/plugin
+# field names. Matches the test credentials leaked in the Android SDK E2E tests.
+[[rules]]
+id = "geidea-merchant-credential"
+description = "Geidea merchant key/password literal in UUID form"
+regex = '''["']?(merchantKey|merchantPassword|merchant_gateway_key|merchant_password)["']?\s*[:=]\s*["']([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})["']'''
+secretGroup = 2
+
+# Allow intentional placeholders, demo URLs, and UI text-field references in
+# sample apps (user-entered values, not hardcoded secrets).
+[allowlist]
+description = "Documentation placeholders, demo URLs, sample-app UI field references"
+regexes = [
+  '''<YOUR MERCHANT KEY>''',
+  '''<YOUR MERCHANT PASSWORD>''',
+  '''<YOUR MERCHANT ID>''',
+  '''api-test\.gd-azure-dev\.net/external-services/api/v1/callback/test123''',
+  '''merchantKey\.text''',
+  '''passwordKey\.text''',
+  '''callBackUrlTextField\.text''',
+]
