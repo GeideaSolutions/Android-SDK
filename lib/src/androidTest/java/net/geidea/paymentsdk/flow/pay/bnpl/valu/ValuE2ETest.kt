@@ -36,8 +36,8 @@ class ValuE2ETest {
         // the path without down payment.
         GeideaPaymentSdk.serverEnvironment = ServerEnvironment.Test
         GeideaPaymentSdk.setCredentials(
-            merchantKey = "5daf56c7-0249-409b-8650-e4ef6c4596c2",
-            merchantPassword = "8555ee4e-6ac9-49ae-9ed3-73ddb4ae97fd"
+            merchantKey = System.getenv("GEIDEA_TEST_MERCHANT_KEY_A") ?: "",
+            merchantPassword = System.getenv("GEIDEA_TEST_MERCHANT_PASSWORD_A") ?: ""
         )
     }
 
